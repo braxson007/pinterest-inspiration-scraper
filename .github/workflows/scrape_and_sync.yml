@@ -24,7 +24,7 @@ jobs:
       - name: Install System Dependencies for Headless Chrome
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgconf-2-4 libnss3-dev libxss1 libappindicator1 libasound2
+          sudo apt-get install -y libnss3-dev libxss1 libasound2t64
 
       - name: Install Python Libraries
         run: |
