@@ -198,3 +198,7 @@ assets
 temp
 temp_*/
 node_modules
+
+# Scraping Outputs & Temp Assets
+pinterest_results.json
+*.png
