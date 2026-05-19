@@ -1,14 +1,16 @@
-name: Pinterest Inspiration Sync
+name: Pinterest Manual Scrape
 
 on:
-  # schedule:
-  #   # Run once every 24 hours (at 00:00 UTC daily)
-  #   - cron: '0 0 * * *'
-  workflow_dispatch: # Allows manual trigger from the GitHub Actions UI at any time
+  workflow_dispatch:
+    inputs:
+      search_queries:
+        description: 'Semicolon-separated search queries (e.g. "ankara styles|Fashion; agbada designs|Fashion"). Leave blank to use default env seeds.'
+        required: false
+        default: ''
 
 jobs:
-  sync-inspiration:
-    name: Sync Pinterest Inspiration to Supabase
+  scrape-manual:
+    name: Run On-Demand Pinterest Scrape
     runs-on: ubuntu-latest
 
     steps:
@@ -19,7 +21,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip' # Caches dependencies for faster subsequent runs
+          cache: 'pip'
 
       - name: Install System Dependencies for Headless Chrome
         run: |
@@ -39,18 +41,17 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          # Runs the idempotent setup script which will only compile schema if not already present
           if [ -n "$DATABASE_URL" ]; then
             python examples/setup_db.py
           else
             echo "DATABASE_URL secret is not set, skipping database auto-setup."
           fi
 
-      - name: Run Scraping Ingestion Pipeline
+      - name: Run Pinterest Scraper
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-          SEARCH_QUERIES: ${{ secrets.SEARCH_QUERIES }}
+          # Priority: Manual input box -> Repository Secret fallback
+          SEARCH_QUERIES: ${{ github.event.inputs.search_queries || secrets.SEARCH_QUERIES }}
         run: |
-          # Executes the Python pipeline using environmental credentials and queries populated from GitHub Secrets
           python examples/import_to_supabase.py
