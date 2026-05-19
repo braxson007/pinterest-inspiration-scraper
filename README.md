@@ -130,7 +130,7 @@ Push this repository to your public GitHub account, navigate to **Settings** -> 
 *   `SEARCH_QUERIES`: (Optional) Semi-colon separated list of queries to scrape (e.g. `query1|category1; query2; query3`). Falls back to default queries if omitted.
 
 ### 2. Triggering Scrapes
-*   **Automatic Cron Job**: The workflow [scrape_and_sync.yml](.github/workflows/scrape_and_sync.yml) is scheduled to run automatically **every 24 hours** to sync fresh trending inspirations.
+*   **Automatic Cron Job (Optional)**: Disabled by default to prevent unnecessary database writes. To enable automatic scraping every 24 hours, open [.github/workflows/scrape_and_sync.yml](.github/workflows/scrape_and_sync.yml) and uncomment the `schedule` block (lines 4-6).
 *   **Manual Trigger**: Go to the **Actions** tab on your GitHub repository, click **Pinterest Inspiration Sync** in the sidebar, and press **Run workflow** to fire up a manual scrape on-demand.
 
 ---
