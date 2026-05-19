@@ -134,7 +134,7 @@ Push this repository to your public GitHub account, navigate to **Settings** -> 
 This codebase comes with two separate GitHub Action pipelines to manage scraping flexibly:
 
 *   **Pinterest Manual Scrape (On-Demand)**: Go to the **Actions** tab, select **Pinterest Manual Scrape** in the sidebar, and click **Run workflow**. 
-    *   *Custom Queries*: You can optionally type queries directly into the text input box (e.g., `ankara styles|Fashion; gele styles|Fashion`) to run a targeted crawl. If left blank, it automatically checks the dynamic database queue, then falls back to your environment seeds.
+    *   *Custom Queries*: You can optionally type queries directly into the text input box (e.g., `minimalist home decor|Interiors; modern summer outfits|Fashion`) to run a targeted crawl. If left blank, it automatically checks the dynamic database queue, then falls back to your environment seeds.
 *   **Pinterest Daily Sync (Scheduled)**: Triggers automatically once every 24 hours (at 00:00 UTC) to fetch and process dynamic pending queries and sync defaults.
     *   *How to Disable/Enable*: You do not need to modify the code. Simply go to the **Actions** tab on your GitHub repository, click **Pinterest Daily Sync** in the sidebar, click the `...` (options) menu on the right, and select **Disable workflow** to pause it (or **Enable workflow** to turn it back on).
 

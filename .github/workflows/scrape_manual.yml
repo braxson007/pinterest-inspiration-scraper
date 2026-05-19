@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       search_queries:
-        description: 'Semicolon-separated search queries (e.g. "ankara styles|Fashion; agbada designs|Fashion"). Leave blank to use default env seeds.'
+        description: 'Semicolon-separated search queries (e.g. "minimalist home decor|Interiors; modern summer outfits|Fashion"). Leave blank to use default env seeds.'
         required: false
         default: ''
 
